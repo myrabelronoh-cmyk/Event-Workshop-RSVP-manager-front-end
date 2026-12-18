@@ -1,11 +1,1 @@
-Event and Workshop RSVP Manager - FrontendThis is the frontend for the Event and Workshop RSVP Manager. It lets organizers create events and lets attendees view events and RSVP.Backend repo: https://github.com/myrabelronoh-cmyk/Event-manager-backendWhat it doesFor organizers:Create, edit and delete eventsSee who RSVPed to an eventSee how many spots are leftFor attendees:Browse upcoming eventsView event detailsRSVP or cancel an RSVPSee events you RSVPed toTech usedReact + ViteReact RouterAxios for API callsTailwind CSS for stylingBackend: FastAPI + FirebaseProject structurejavascriptsrc/
-  components/   Reusable parts like Navbar, EventCard
-  pages/        Login, Register, Dashboard, Events, CreateEvent
-  context/      AuthContext
-  services/     api.js for backend calls
-  App.jsx
-  main.jsxHow to run itYou need Node.js 20 or higher, and the backend running.Clone and installbashgit clone https://github.com/myrabelronoh-cmyk/Event-Workshop-RSVP-manager-front-end.git
-cd Event-Workshop-RSVP-manager-front-end
-npm installCreate a .env file in the root folderenvVITE_API_URL=http://127.0.0.1:8000For production, change it to your Render backend URL:envVITE_API_URL=https://event-manager-backend-xxxx.onrender.comStart the frontendbashnpm run devOpen http://localhost:5173 in your browser.Start the backend in another terminalbashcd ../Event-manager-backend
-source .venv/bin/activate
-uvicorn main:app --reload --port 8000Scriptsnpm run dev - start dev servernpm run build - build for productionnpm run preview - preview the production buildAPI endpoints usedPOST /auth/register - registerPOST /auth/login - loginGET /events - list eventsPOST /events - create event (organizer only)GET /events/{id} - get one eventPUT /events/{id} - update eventDELETE /events/{id} - delete eventPOST /events/{id}/rsvp - RSVPDELETE /events/{id}/rsvp - cancel RSVPGET /events/{id}/attendees - list attendees (organizer only)DeploymentVercel:Import this repo on VercelSet VITE_API_URL to your backend URLDeployCommon problemsFailed to fetch on login/register:Backend is not running. Start it on port 8000 and check your .env file.Blank page after deploy:Check VITE_API_URL. It should not be localhost in production.TeamMyrabel Ronoh - Frontend / AuthRidhwan - Event Management APIOther members - Backend, Testing, UI
+
