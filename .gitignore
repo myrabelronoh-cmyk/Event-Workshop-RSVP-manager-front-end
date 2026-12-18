@@ -39,3 +39,16 @@ my-react-app/my-react-app/
 *.njsproj
 *.sln
 *.sw?
+.venv/
+.vscode/
+__pycache__/
+serviceAccountKey.json
+my-react-app/main.py
+my-react-app/my-react-app/
+.env
+.env
+node_modules/
+dist/
+serviceAccountKey.json
+serviceAccountKey.json
+/Event-Workshop-RSVP-manager-front-end/
