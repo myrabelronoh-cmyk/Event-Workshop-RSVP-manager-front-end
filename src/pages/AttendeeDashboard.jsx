@@ -1,3 +1,4 @@
+cat > src/pages/AttendeeDashboard.jsx 
 import { useEffect, useState } from "react";
 import Dashboard from "./Dashboard.jsx";
 import { useAuth } from "../context/useAuth.js";
@@ -7,7 +8,7 @@ import PayButton from "../components/PayButton.jsx";
 const API = "http://127.0.0.1:8000";
 
 export default function AttendeeDashboard() {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const [events, setEvents] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -24,14 +25,7 @@ export default function AttendeeDashboard() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-slate-100 p-6">
-      <div className="mx-auto max-w-5xl rounded-lg bg-white p-8 shadow-lg">
-        <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold text-slate-900">Attendee Dashboard</h1>
-  const { user, logout } = useAuth();
-
-  return (
-    <main className="min-h-screen bg-slate-100">
+    <div className="min-h-screen bg-slate-100">
       <header className="border-b border-slate-200 bg-white px-6 py-4">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
           <div>
@@ -40,6 +34,7 @@ export default function AttendeeDashboard() {
               {user?.displayName || user?.email || "Attendee"}
             </p>
           </div>
+
           <button
             type="button"
             onClick={logout}
@@ -48,10 +43,25 @@ export default function AttendeeDashboard() {
             Log out
           </button>
         </div>
-        <p className="mt-4 text-slate-600">Browse workshops and RSVP with M-Pesa.</p>
+      </header>
 
-        {loading && <p className="mt-6 text-slate-500">Loading events...</p>}
-        {error && <p className="mt-6 text-red-600">{error}</p>}
+      <section className="mx-auto max-w-5xl px-6 py-8">
+        <h1 className="text-3xl font-bold text-slate-900">
+          Attendee Dashboard
+        </h1>
+
+        <p className="mt-2 text-slate-600">
+          Browse workshops and RSVP with M-Pesa.
+        </p>
+
+        {loading && (
+          <p className="mt-6 text-slate-500">Loading events...</p>
+        )}
+
+        {error && (
+          <p className="mt-6 text-red-600">{error}</p>
+        )}
+
         {!loading && !error && events.length === 0 && (
           <p className="mt-6 text-slate-500">No events yet.</p>
         )}
@@ -63,10 +73,9 @@ export default function AttendeeDashboard() {
             </EventCard>
           ))}
         </div>
-      </div>
-      </header>
+      </section>
 
       <Dashboard />
-    </main>
+    </div>
   );
 }
