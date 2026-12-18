@@ -1,10 +1,8 @@
 
 import { useEffect, useState } from "react";
 import { auth } from "../firebase";
-import { onAuthStateChanged } from "firebase/auth";
 import { AuthContext } from "./authContextValue.js"
 import { onAuthStateChanged, signOut } from "firebase/auth";
-import { AuthContext } from "./authContext.js";
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
