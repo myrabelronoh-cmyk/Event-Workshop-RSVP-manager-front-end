@@ -1,4 +1,3 @@
-cat > src/pages/AttendeeDashboard.jsx 
 import { useEffect, useState } from "react";
 import Dashboard from "./Dashboard.jsx";
 import { useAuth } from "../context/useAuth.js";
