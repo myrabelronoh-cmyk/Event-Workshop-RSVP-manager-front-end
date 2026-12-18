@@ -4,7 +4,7 @@ import { useAuth } from "../context/useAuth.js";
 import EventCard from "../components/EventCard.jsx";
 import PayButton from "../components/PayButton.jsx";
 
-const API = "http://127.0.0.1:8000";
+const API = import.meta.env.VITE_API_URL;
 
 export default function AttendeeDashboard() {
   const { user, logout } = useAuth();

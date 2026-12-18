@@ -1,5 +1,5 @@
 
-const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8001";
+const API = import.meta.env.VITE_API_URL || "https://event-manager-backend-1-ixx2.onrender.com";
 
 // Get the Firebase token saved by AuthProvider.
 function getToken() {

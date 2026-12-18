@@ -1,5 +1,5 @@
 
-const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+const API = import.meta.env.VITE_API_URL || "https://event-manager-backend-1-ixx2.onrender.com";
 
 export function getToken() {
   return localStorage.getItem("token");

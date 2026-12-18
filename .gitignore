@@ -52,3 +52,6 @@ dist/
 serviceAccountKey.json
 serviceAccountKey.json
 /Event-Workshop-RSVP-manager-front-end/
+
+# Firebase local deployment cache
+.firebase/

@@ -3,7 +3,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { useNavigate, Link } from "react-router-dom";
 import { auth } from "../firebase";
 
-const BACKEND_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8001";
+const BACKEND_URL = import.meta.env.VITE_API_URL || "https://event-manager-backend-1-ixx2.onrender.com";
 
 export default function Login() {
   const [email, setEmail] = useState("");
